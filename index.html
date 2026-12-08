@@ -454,6 +454,65 @@
   }
   @media (max-width: 560px) { .profile__side { padding: 28px 22px; } .hero__photo { max-width: 280px; } }
   @media (max-width: 560px) { .brand__logo { width: 40px; height: 40px; } .brand small { font-size: 10px; letter-spacing: .06em; white-space: nowrap; } }
+
+  /* =====================================================================
+     CELULAR: composição centrada, botões largos, etapas em linha do tempo
+     ===================================================================== */
+  @media (max-width: 760px) {
+    .areas, .method, .team, .diag, .faq { padding: 84px 0; }
+
+    /* topo */
+    .hero__in { padding: 100px 0 56px; }
+    .hero__grid { gap: 52px; }
+    .hero__photo { justify-self: center; max-width: 300px; margin: 0 auto; }
+    .hero__photo::before { inset: -10px; border-color: rgba(220,192,138,.45); }
+    .hero__photo figcaption { left: 50%; bottom: -24px; transform: translateX(-50%); white-space: nowrap; text-align: center; border-left: 0; border-top: 2px solid var(--brass); padding: 12px 22px; }
+    .hero__copy { text-align: center; }
+    .hero .kicker { justify-content: center; flex-wrap: wrap; line-height: 1.6; }
+    .hero .kicker::before { display: none; }
+    .hero .lead { margin-inline: auto; }
+    .hero__ctas { justify-content: center; }
+    .hero__ctas .btn--gold { width: 100%; }
+    .trust { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 34px; padding-top: 22px; }
+    .trust div { flex-direction: column; gap: 4px; text-align: center; font-size: 12px; }
+    .trust strong { font-size: 28px; }
+
+    /* títulos das seções centrados */
+    .sec-head, .method__sticky, .diag__intro, .faq__grid > div:first-child, .profile__txt { text-align: center; }
+    .sec-head .kicker, .method__sticky .kicker, .diag__intro .kicker, .faq .kicker, .profile__txt .kicker { justify-content: center; }
+    .sec-head p, .method__sticky p, .diag__intro p, .profile__txt p { margin-inline: auto; justify-self: center; }
+    .sec-head { gap: 22px; margin-bottom: 40px; }
+    .method__grid, .diag__grid, .faq__grid { gap: 40px; }
+    .profile { gap: 44px; }
+    .profile__cta { width: 100%; }
+
+    /* áreas */
+    .alist { border-top-color: rgba(220,192,138,.25); }
+
+    /* como trabalho: linha do tempo */
+    .steps { gap: 16px; }
+    .steps::before { content: ""; position: absolute; left: 40px; top: 30px; bottom: 30px; width: 1px; background: linear-gradient(var(--brass), rgba(184,149,90,.15)); }
+    .stepc { padding: 24px 20px 24px 82px; }
+    .stepc::before { inset: 6px; }
+    .seal { left: 16px; top: 22px; width: 48px; height: 48px; font-size: 17px; }
+    .seal::before { inset: 5px; }
+    .stepc h3 { font-size: 23px; margin: 4px 0 6px; }
+    .stepc p { font-size: 15px; }
+
+    /* avaliação */
+    .card { min-height: 0; }
+
+    /* dúvidas */
+    summary { font-size: 19px; padding: 22px 0; }
+
+    /* rodapé */
+    .foot { padding: 64px 0 30px; }
+    .foot__grid { grid-template-columns: 1fr 1fr; gap: 34px 20px; text-align: center; }
+    .foot__grid > div:first-child, .foot__grid > div:last-child { grid-column: 1 / -1; }
+    .foot__grid > div:first-child p { margin-inline: auto; }
+    .foot__logo { margin: 0 auto; width: 200px; }
+    .foot__bot { flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+  }
 </style>
 </head>
 <body>
