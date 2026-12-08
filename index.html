@@ -445,7 +445,7 @@
     <nav class="nav__links">
       <a href="#advogada">A advogada</a><a href="#areas">Atuação</a><a href="#metodo">Como trabalho</a><a href="#diagnostico">Avalie seu caso</a><a href="#contato">Contato</a>
     </nav>
-    <a href="#contato" class="btn btn--gold nav__cta" style="padding:13px 22px" data-magnet data-cursor="Agendar"><span>Agendar consulta</span></a>
+    <a href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener" class="btn btn--gold nav__cta" style="padding:13px 22px" data-magnet data-cursor="Agendar"><span>Agendar consulta</span></a>
     <button class="burger" aria-label="Abrir menu" aria-expanded="false"><span></span></button>
   </div>
 </header>
@@ -556,43 +556,17 @@
   </div>
 </section>
 
-<section class="contact dark marble" id="contato">
-  <div class="wrap contact__grid">
-    <div>
-      <span class="kicker" data-r>Contato</span>
-      <h2 class="h2 split" style="margin-top:20px">Vamos <em class="gold">conversar</em> sobre o seu caso.</h2>
-      <dl class="office" data-r style="--d:.1s">
-        <div><dt>Endereço</dt><dd>Endereço do escritório<br />Bairro, Cidade, UF</dd></div>
-        <div><dt>Telefone</dt><dd>(00) 0000-0000 · (00) 00000-0000</dd></div>
-        <div><dt>E-mail</dt><dd>contato@fabianaemerich.adv.br</dd></div>
-        <div><dt>Horário</dt><dd>Segunda a sexta, 9h às 18h</dd></div>
-      </dl>
-    </div>
-    <form class="c" id="cform" data-r style="--d:.15s">
-      <h3>Agende sua consulta</h3>
-      <div class="two">
-        <div class="f"><input id="cn" placeholder=" " required autocomplete="name" /><label for="cn">Nome completo</label></div>
-        <div class="f"><input id="ct" placeholder=" " required inputmode="tel" autocomplete="tel" /><label for="ct">Telefone</label></div>
-      </div>
-      <div class="f"><input id="ce" type="email" placeholder=" " required autocomplete="email" /><label for="ce">E-mail</label></div>
-      <div class="f"><select id="ca"><option>Previdenciário: aposentadoria ou benefício do INSS</option><option>Trabalhista: sou trabalhador</option><option>Trabalhista: sou empresa</option><option>Empresarial e contratos</option><option>Assessoria jurídica para empresas</option><option>Outro assunto</option></select><label for="ca">Assunto</label></div>
-      <div class="f"><textarea id="cm" rows="4" placeholder=" "></textarea><label for="cm">Conte brevemente o seu caso</label></div>
-      <button class="btn btn--navy" type="submit" style="justify-self:start" data-cursor="Enviar"><span>Enviar mensagem</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button>
-      <p class="ok" id="ok">Mensagem recebida. Retornarei o contato em até 24 horas úteis.</p>
-    </form>
-  </div>
-</section>
 </main>
 
-<footer class="foot">
+<footer class="foot" id="contato">
   <div class="wrap">
     <img class="foot__logo" src="img/logo-fabiana-emerich.png" alt="Fabiana Emerich" width="911" height="290" loading="lazy" />
     <p class="foot__tag">Advocacia / Assessoria Jurídica</p>
     <div class="foot__grid">
       <div><p style="max-width:34ch">Advocacia empresarial, trabalhista e previdenciária, com atendimento pessoal e linguagem clara.</p></div>
       <div><h4>Atuação</h4><ul><li>Empresarial e Contratos</li><li>Trabalhista</li><li>Previdenciário</li><li>Assessoria Jurídica</li></ul></div>
-      <div><h4>Escritório</h4><ul><li><a href="#metodo">Como trabalho</a></li><li><a href="#advogada">A advogada</a></li><li><a href="#contato">Contato</a></li><li><a href="#diagnostico">Avaliação</a></li></ul></div>
-      <div><h4>Contato</h4><ul><li>(00) 0000-0000</li><li>contato@fabianaemerich.adv.br</li><li>Cidade, UF</li></ul></div>
+      <div><h4>Escritório</h4><ul><li><a href="#metodo">Como trabalho</a></li><li><a href="#advogada">A advogada</a></li><li><a href="#diagnostico">Avaliação</a></li></ul></div>
+      <div><h4>Contato</h4><ul><li><a href="https://wa.me/5500000000000" target="_blank" rel="noopener">WhatsApp (00) 00000-0000</a></li><li>(00) 0000-0000</li><li><a href="mailto:contato@fabianaemerich.adv.br">contato@fabianaemerich.adv.br</a></li><li>Endereço do escritório, Cidade, UF</li><li>Segunda a sexta, 9h às 18h</li></ul></div>
     </div>
     <div class="foot__bot"><span>© 2026 Fabiana Emerich Advocacia · OAB/UF 000.000</span><span>Política de privacidade · LGPD</span></div>
   </div>
@@ -887,14 +861,6 @@
     if (e.target.closest("#voltar")) { resp = resp.length >= 3 ? [] : resp.slice(0, -1); render(); }
   };
   render();
-
-  /* ---------- formulário ---------- */
-  $("#cform").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const msg = `Olá! Meu nome é ${$("#cn").value}.\nAssunto: ${$("#ca").value}\nTelefone: ${$("#ct").value}\nE-mail: ${$("#ce").value}\n${$("#cm").value}`;
-    $("#ok").classList.add("on");
-    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
-  });
 
   /* ---------- rolagem suave ---------- */
   let lenis = null;
