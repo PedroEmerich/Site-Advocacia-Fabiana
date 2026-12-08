@@ -15,15 +15,14 @@ Site estático: basta abrir `index.html` ou publicar com o GitHub Pages (branch 
 - `js/lenis.min.js`: rolagem suave
 - `js/balanca3d.js` + `js/three.min.js`: balança 3D guardada (não aparece na página; instruções no topo do arquivo)
 
-## Dados a preencher (procure no `index.html`)
+## Dados da advogada (onde aparecem no `index.html`)
 
-| O quê | Valor provisório |
+| O quê | Valor |
 | --- | --- |
-| Número da OAB | `OAB/UF 000.000` (3 lugares) |
-| WhatsApp | `5500000000000` (2 lugares: botão flutuante e `const WA`) |
-| Telefones | `(00) 0000-0000` / `(00) 00000-0000` |
-| E-mail | `contato@fabianaemerich.adv.br` |
-| Endereço e cidade | `Endereço do escritório`, `Cidade, UF` |
-| Horário | `Segunda a sexta, 9h às 18h` |
+| OAB | `OAB/SP 289.725` (topo, seção A advogada e rodapé) |
+| WhatsApp | `5511984848283` (botão flutuante, botões e `const WA`) |
+| E-mail | `fabiana@emerich.adv.br` |
+| Região | Todo o estado de São Paulo (sem escritório físico) |
+| Horário | Segunda a sexta, 9h às 18h; mensagens pelo WhatsApp a qualquer hora |
 
-Também vale confirmar os números de destaque ("24h para o primeiro retorno", "100% atendimento online") e se ela atende trabalhadores **e** empresas na área trabalhista.
+Ainda a confirmar com ela: retorno em até 24h, atendimento a trabalhadores **e** empresas na área trabalhista e as seis áreas de atuação.
