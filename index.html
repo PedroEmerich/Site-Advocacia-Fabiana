@@ -366,7 +366,7 @@
     .nav.open { background: var(--navy9); }
     .nav.open .nav__links { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--navy9); padding: 20px var(--gutter) 30px; gap: 18px; font-size: 18px; border-bottom: 1px solid var(--line-d); }
     .hero { align-items: flex-start; }
-    .hero__in { padding: 118px 0 54vh; }
+    .hero__in { padding: 104px 0 64px; }
     .hero h1 { font-size: clamp(34px, 9vw, 56px); margin: 18px 0 18px; }
     .hero .lead { font-size: 16px; }
     .hero__ctas { margin-top: 26px; }
@@ -418,9 +418,22 @@
   /* ---------- marca Fabiana Emerich ---------- */
   .brand__logo { width: 46px; height: 46px; object-fit: contain; flex: none; }
   
-  .foot__logo { width: min(620px, 80%); height: auto; display: block; }
-  .foot__tag { font-size: clamp(12px, 1.4vw, 17px); letter-spacing: .32em; text-transform: uppercase; color: var(--brass2); margin: 18px 0 64px; }
-  .profile { display: grid; grid-template-columns: .95fr 1.05fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .foot__logo { width: 230px; height: auto; display: block; }
+  .foot__tag { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--brass2); margin: 12px 0 18px; }
+  .profile { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .profile__cta { margin-top: 34px; }
+  .profile__side { padding: 38px 36px; background: var(--paper); border: 1px solid var(--line); }
+  .profile__label { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--brass3); font-weight: 600; }
+  .profile__side .profile__list { margin-top: 18px; }
+  .profile__side .profile__list li:last-child { border-bottom: 0; padding-bottom: 0; }
+  /* ---------- topo com a foto ---------- */
+  .hero__grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(40px, 6vw, 90px); align-items: center; }
+  .hero__copy { grid-column: 1; grid-row: 1; }
+  .hero__photo { grid-column: 2; grid-row: 1; position: relative; margin: 0; max-width: 520px; justify-self: end; width: 100%; }
+  .hero__photo::before { content: ""; position: absolute; inset: 20px -20px -20px 20px; border: 1px solid rgba(220,192,138,.55); pointer-events: none; }
+  .hero__photo img { position: relative; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); }
+  .hero__photo figcaption { position: absolute; left: -24px; bottom: 28px; padding: 14px 20px; background: rgba(8,17,28,.92); border-left: 2px solid var(--brass); font-size: 13px; color: #c6cdd6; line-height: 1.4; }
+  .hero__photo figcaption b { display: block; font-family: var(--serif); font-weight: 500; font-size: 19px; color: var(--ivory); }
   .profile__img { position: relative; aspect-ratio: 1; }
   .profile__img::before { content: ""; position: absolute; inset: 22px -22px -22px 22px; border: 1px solid var(--brass); pointer-events: none; }
   .profile__img img { position: relative; width: 100%; height: 100%; object-fit: cover; filter: contrast(1.03); }
@@ -431,7 +444,15 @@
   .profile__list li::before { content: "§"; font-family: var(--serif); color: var(--brass); }
   .profile .sign { font-family: var(--script); font-size: 46px; color: var(--brass3); line-height: 1; margin-top: 30px; display: block; }
   .profile .oab { display: block; margin-top: 26px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-  @media (max-width: 980px) { .profile { grid-template-columns: 1fr; } .profile__img { max-width: 520px; margin-right: 22px; } }
+  @media (max-width: 980px) {
+    .profile { grid-template-columns: 1fr; }
+    .hero__grid { grid-template-columns: 1fr; gap: 34px; }
+    .hero__photo, .hero__copy { grid-column: 1; }
+    .hero__photo { grid-row: 1; justify-self: start; max-width: 340px; margin-right: 20px; }
+    .hero__copy { grid-row: 2; }
+    .hero__photo figcaption { left: 12px; bottom: 16px; }
+  }
+  @media (max-width: 560px) { .profile__side { padding: 28px 22px; } .hero__photo { max-width: 280px; } }
   @media (max-width: 560px) { .brand__logo { width: 40px; height: 40px; } .brand small { font-size: 10px; letter-spacing: .06em; white-space: nowrap; } }
 </style>
 </head>
@@ -445,17 +466,18 @@
     <nav class="nav__links">
       <a href="#advogada">A advogada</a><a href="#areas">Atuação</a><a href="#metodo">Como trabalho</a><a href="#diagnostico">Avalie seu caso</a><a href="#contato">Contato</a>
     </nav>
-    <a href="#contato" class="btn btn--gold nav__cta" style="padding:13px 22px" data-magnet data-cursor="Agendar"><span>Agendar consulta</span></a>
     <button class="burger" aria-label="Abrir menu" aria-expanded="false"><span></span></button>
   </div>
 </header>
 
 <main>
 <section class="hero grain" id="topo">
-  <canvas id="scale3d" role="img" aria-label="Balança da justiça em latão, em equilíbrio"></canvas>
-  <div class="hero__fallback"><img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1400&q=78&auto=format&fit=crop" alt="Estátua da Justiça com balança" /></div>
   <div class="hero__in">
-    <div class="wrap">
+    <div class="wrap hero__grid">
+      <figure class="hero__photo" data-r style="--d:.2s">
+        <img src="img/fabiana-emerich.jpg" alt="Dra. Fabiana Emerich em seu escritório" width="1024" height="1024" fetchpriority="high" />
+        <figcaption><b>Dra. Fabiana Emerich</b>Advogada · OAB/UF 000.000</figcaption>
+      </figure>
       <div class="hero__copy">
         <span class="kicker" data-r>Empresarial · Trabalhista · Previdenciário</span>
         <h1 class="split">Segurança jurídica para a sua <em class="gold">empresa</em>, o seu trabalho e a sua aposentadoria.</h1>
@@ -477,15 +499,16 @@
 
 <section class="team marble" id="advogada">
   <div class="wrap profile">
-    <div class="profile__img" data-r data-cursor="Fabiana">
-      <img src="img/fabiana-emerich.jpg" alt="Dra. Fabiana Emerich em seu escritório" loading="lazy" width="640" height="640" />
-    </div>
     <div class="profile__txt">
       <span class="kicker" data-r>A advogada</span>
       <h2 class="h2 split" style="margin-top:20px">Quem cuida do <em class="gold">seu caso</em>.</h2>
       <p class="lead" data-r style="--d:.1s">Fabiana Emerich atua em advocacia empresarial, trabalhista e previdenciária, unindo a visão de quem assessora empresas no dia a dia com o cuidado de quem orienta trabalhadores e segurados do INSS em momentos decisivos da vida.</p>
       <p data-r style="--d:.15s">O atendimento é pessoal e direto: sem intermediários, com linguagem clara e estratégia definida por escrito antes de qualquer passo.</p>
-      <ul class="profile__list" data-r style="--d:.2s">
+      <a class="btn btn--navy profile__cta" data-r style="--d:.2s" href="https://wa.me/5500000000000?text=Ol%C3%A1%2C%20Dra.%20Fabiana!%20Gostaria%20de%20conversar%20sobre%20o%20meu%20caso." target="_blank" rel="noopener" data-magnet data-cursor="Conversar"><span>Fale com a Fabiana</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
+    </div>
+    <div class="profile__side">
+      <p class="profile__label" data-r>No que posso ajudar</p>
+      <ul class="profile__list" data-r style="--d:.1s">
         <li>Advocacia empresarial e contratos</li>
         <li>Direito do trabalho para empresas e trabalhadores</li>
         <li>Direito previdenciário e planejamento de aposentadoria</li>
@@ -556,43 +579,15 @@
   </div>
 </section>
 
-<section class="contact dark marble" id="contato">
-  <div class="wrap contact__grid">
-    <div>
-      <span class="kicker" data-r>Contato</span>
-      <h2 class="h2 split" style="margin-top:20px">Vamos <em class="gold">conversar</em> sobre o seu caso.</h2>
-      <dl class="office" data-r style="--d:.1s">
-        <div><dt>Endereço</dt><dd>Endereço do escritório<br />Bairro, Cidade, UF</dd></div>
-        <div><dt>Telefone</dt><dd>(00) 0000-0000 · (00) 00000-0000</dd></div>
-        <div><dt>E-mail</dt><dd>contato@fabianaemerich.adv.br</dd></div>
-        <div><dt>Horário</dt><dd>Segunda a sexta, 9h às 18h</dd></div>
-      </dl>
-    </div>
-    <form class="c" id="cform" data-r style="--d:.15s">
-      <h3>Agende sua consulta</h3>
-      <div class="two">
-        <div class="f"><input id="cn" placeholder=" " required autocomplete="name" /><label for="cn">Nome completo</label></div>
-        <div class="f"><input id="ct" placeholder=" " required inputmode="tel" autocomplete="tel" /><label for="ct">Telefone</label></div>
-      </div>
-      <div class="f"><input id="ce" type="email" placeholder=" " required autocomplete="email" /><label for="ce">E-mail</label></div>
-      <div class="f"><select id="ca"><option>Previdenciário: aposentadoria ou benefício do INSS</option><option>Trabalhista: sou trabalhador</option><option>Trabalhista: sou empresa</option><option>Empresarial e contratos</option><option>Assessoria jurídica para empresas</option><option>Outro assunto</option></select><label for="ca">Assunto</label></div>
-      <div class="f"><textarea id="cm" rows="4" placeholder=" "></textarea><label for="cm">Conte brevemente o seu caso</label></div>
-      <button class="btn btn--navy" type="submit" style="justify-self:start" data-cursor="Enviar"><span>Enviar mensagem</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button>
-      <p class="ok" id="ok">Mensagem recebida. Retornarei o contato em até 24 horas úteis.</p>
-    </form>
-  </div>
-</section>
 </main>
 
-<footer class="foot">
+<footer class="foot" id="contato">
   <div class="wrap">
-    <img class="foot__logo" src="img/logo-fabiana-emerich.png" alt="Fabiana Emerich" width="911" height="290" loading="lazy" />
-    <p class="foot__tag">Advocacia / Assessoria Jurídica</p>
     <div class="foot__grid">
-      <div><p style="max-width:34ch">Advocacia empresarial, trabalhista e previdenciária, com atendimento pessoal e linguagem clara.</p></div>
+      <div><img class="foot__logo" src="img/logo-fabiana-emerich.png" alt="Fabiana Emerich Advocacia" width="911" height="290" loading="lazy" /><p class="foot__tag">Advocacia / Assessoria Jurídica</p><p style="max-width:34ch">Advocacia empresarial, trabalhista e previdenciária, com atendimento pessoal e linguagem clara.</p></div>
       <div><h4>Atuação</h4><ul><li>Empresarial e Contratos</li><li>Trabalhista</li><li>Previdenciário</li><li>Assessoria Jurídica</li></ul></div>
-      <div><h4>Escritório</h4><ul><li><a href="#metodo">Como trabalho</a></li><li><a href="#advogada">A advogada</a></li><li><a href="#contato">Contato</a></li><li><a href="#diagnostico">Avaliação</a></li></ul></div>
-      <div><h4>Contato</h4><ul><li>(00) 0000-0000</li><li>contato@fabianaemerich.adv.br</li><li>Cidade, UF</li></ul></div>
+      <div><h4>Escritório</h4><ul><li><a href="#metodo">Como trabalho</a></li><li><a href="#advogada">A advogada</a></li><li><a href="#diagnostico">Avaliação</a></li></ul></div>
+      <div><h4>Contato</h4><ul><li><a href="https://wa.me/5500000000000" target="_blank" rel="noopener">WhatsApp (00) 00000-0000</a></li><li>(00) 0000-0000</li><li><a href="mailto:contato@fabianaemerich.adv.br">contato@fabianaemerich.adv.br</a></li><li>Endereço do escritório, Cidade, UF</li><li>Segunda a sexta, 9h às 18h</li></ul></div>
     </div>
     <div class="foot__bot"><span>© 2026 Fabiana Emerich Advocacia · OAB/UF 000.000</span><span>Política de privacidade · LGPD</span></div>
   </div>
@@ -600,7 +595,6 @@
 
 <a class="wa" href="https://wa.me/5500000000000" target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.42 1.3-1.95 1.35-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.1-1.47-1.1-2.8 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34h.52c.17 0 .4-.06.62.47.24.56.8 1.94.87 2.08.07.14.12.3.02.48-.1.19-.14.3-.28.47-.14.16-.3.36-.42.49-.14.14-.29.29-.12.57.17.28.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.29 1.41.28.14.45.12.62-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.64-.14.26.09 1.65.78 1.93.92.28.14.47.21.54.33.07.11.07.66-.17 1.34Z"/></svg></a>
 
-<script src="js/three.min.js"></script>
 <script src="js/lenis.min.js"></script>
 <script>
 (() => {
@@ -671,155 +665,6 @@
     b.addEventListener("pointerleave", () => { b.style.transition = "transform .7s cubic-bezier(.22,.8,.2,1), color .4s"; b.style.transform = ""; setTimeout(() => (b.style.transition = ""), 700); });
   });
 
-  /* =====================================================================
-     BALANÇA DA JUSTIÇA EM 3D (three.js)
-     Latão polido sob luz de estúdio. O travessão oscila e se equilibra;
-     o cursor inclina a balança, que sempre volta ao centro.
-     ===================================================================== */
-  const hero = $(".hero"), canvas = $("#scale3d");
-  const scale3d = (() => {
-    let ok = false;
-    try { ok = !!window.THREE && !!(canvas.getContext("webgl2") || canvas.getContext("webgl")); } catch (e) {}
-    if (!ok) return null;
-    const T = THREE;
-    let renderer;
-    try { renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" }); } catch (e) { return null; }
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-    renderer.outputColorSpace = T.SRGBColorSpace;
-    renderer.toneMapping = T.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = T.PCFShadowMap;
-
-    // estúdio escuro com faixas de luz quente: são elas que desenham o brilho no latão
-    const studio = new T.Scene();
-    studio.background = new T.Color(0x0b1522);
-    const box = (w, h, k, pos, tint = 0xffffff) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(tint).multiplyScalar(k), side: T.DoubleSide })); m.position.set(...pos); m.lookAt(0, 1.6, 0); studio.add(m); };
-    box(1.6, 10, 9, [-6, 3, 3], 0xffe2b8);
-    box(1.0, 10, 6, [6, 3, 2], 0xfff0dc);
-    box(9, 3, 2.2, [0, 9, 0]);
-    box(3, 8, 1.4, [0, 3, -7], 0x9fb6d6);
-    box(14, 14, .25, [0, -1, 0], 0x6e5a40);
-    const pmrem = new T.PMREMGenerator(renderer);
-    const scene = new T.Scene();
-    scene.environment = pmrem.fromScene(studio, 0.02).texture;
-    const camera = new T.PerspectiveCamera(30, 1, .05, 100);
-
-    const key = new T.SpotLight(0xffe7c4, 60, 30, .5, .6, 1.4);
-    key.position.set(-3.5, 8, 4.5); key.target.position.set(0, 1.4, 0); key.castShadow = true;
-    key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -0.0003; key.shadow.radius = 4;
-    scene.add(key, key.target);
-    scene.add(new T.HemisphereLight(0x9fb6d6, 0x2a2015, .35));
-
-    const floor = new T.Mesh(new T.PlaneGeometry(30, 30), new T.ShadowMaterial({ opacity: .45 }));
-    floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
-
-    // materiais: latão polido, latão envelhecido e pedestal de mármore negro
-    const tex = (() => { const c = document.createElement("canvas"); c.width = 8; c.height = 512; const g = c.getContext("2d"); for (let y = 0; y < 512; y++) { const v = 120 + Math.random() * 70; g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(0, y, 8, 1); } const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; return t; })();
-    const brass = new T.MeshPhysicalMaterial({ color: 0xd9b26a, metalness: 1, roughness: .22, roughnessMap: tex, clearcoat: .4, clearcoatRoughness: .2, envMapIntensity: 1.2 });
-    const brassOld = new T.MeshPhysicalMaterial({ color: 0xa88449, metalness: 1, roughness: .36, envMapIntensity: 1.0 });
-    const marbleTex = (() => {
-      const c = document.createElement("canvas"); c.width = c.height = 512; const g = c.getContext("2d");
-      g.fillStyle = "#0d0f12"; g.fillRect(0, 0, 512, 512);
-      for (let i = 0; i < 26; i++) { g.strokeStyle = `rgba(214,200,170,${.03 + Math.random() * .1})`; g.lineWidth = .5 + Math.random() * 1.8; g.beginPath(); let x = Math.random() * 512, y = Math.random() * 512; g.moveTo(x, y); for (let k = 0; k < 9; k++) { x += (Math.random() - .3) * 90; y += (Math.random() - .5) * 70; g.lineTo(x, y); } g.stroke(); }
-      const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; return t;
-    })();
-    const marble = new T.MeshPhysicalMaterial({ map: marbleTex, roughness: .3, metalness: 0, clearcoat: .6, clearcoatRoughness: .18, envMapIntensity: .35 });
-
-    const all = new T.Group(); scene.add(all);
-    const lathe = (pts, mat, seg = 96) => { const m = new T.Mesh(new T.LatheGeometry(pts.map(([x, y]) => new T.Vector2(x, y)), seg), mat); m.castShadow = true; m.receiveShadow = true; return m; };
-
-    // pedestal de mármore + base torneada em latão
-    const plinth = new T.Mesh(new T.CylinderGeometry(1.15, 1.2, .26, 96), marble); plinth.position.y = .13; plinth.castShadow = plinth.receiveShadow = true; all.add(plinth);
-    const base = lathe([[0, .26], [.86, .26], [.86, .3], [.78, .33], [.74, .4], [.52, .46], [.46, .54], [.3, .6], [.2, .7], [.16, .82], [.12, .9], [0, .9]], brass); all.add(base);
-    // coluna com anéis
-    const column = lathe([[0, .88], [.1, .88], [.085, 1.0], [.075, 2.6], [.1, 2.66], [.0, 2.66]], brass, 64); all.add(column);
-    [1.05, 1.9, 2.55].forEach((y) => { const r = new T.Mesh(new T.TorusGeometry(.095, .022, 16, 48), brass); r.rotation.x = Math.PI / 2; r.position.y = y; r.castShadow = true; all.add(r); });
-    const capital = lathe([[0, 2.64], [.16, 2.66], [.2, 2.72], [.14, 2.8], [.06, 2.83], [0, 2.83]], brass, 64); all.add(capital);
-    const PIVOT_Y = 2.9;
-    const finial = new T.Mesh(new T.SphereGeometry(.085, 32, 20), brass); finial.position.y = 3.12; finial.castShadow = true; all.add(finial);
-    const spire = new T.Mesh(new T.ConeGeometry(.04, .2, 24), brass); spire.position.y = 3.27; all.add(spire);
-    const fork = new T.Mesh(new T.TorusGeometry(.11, .018, 12, 40, Math.PI), brass); fork.position.y = PIVOT_Y; fork.rotation.z = 0; all.add(fork);
-
-    // travessão (gira no pivô)
-    const beam = new T.Group(); beam.position.y = PIVOT_Y; all.add(beam);
-    const ARM = 1.32;
-    const half = (s) => { const g = new T.CylinderGeometry(.026, .05, ARM, 32); g.rotateZ(Math.PI / 2 * s); g.translate(s * ARM / 2, 0, 0); const m = new T.Mesh(g, brass); m.castShadow = true; return m; };
-    beam.add(half(1), half(-1));
-    const hub = new T.Mesh(new T.CylinderGeometry(.075, .075, .07, 32), brass); hub.rotation.x = Math.PI / 2; beam.add(hub);
-    const hubRing = new T.Mesh(new T.TorusGeometry(.075, .012, 10, 32), brassOld); hubRing.position.z = .04; beam.add(hubRing);
-    [-1, 1].forEach((s) => { const tip = new T.Mesh(new T.SphereGeometry(.045, 24, 16), brass); tip.position.x = s * ARM; beam.add(tip); });
-    const pointer = new T.Mesh(new T.ConeGeometry(.022, .32, 16), brass); pointer.position.y = .2; beam.add(pointer);
-
-    // pratos com correntes de elos
-    const CHAIN = 1.25, PAN_R = .5;
-    const linkGeo = new T.TorusGeometry(.032, .0075, 8, 18);
-    function makePan(s) {
-      const g = new T.Group(); g.position.x = s * ARM; beam.add(g);
-      const hook = new T.Mesh(new T.TorusGeometry(.04, .009, 10, 24), brass); hook.position.y = -.04; g.add(hook);
-      // todos os elos de um prato numa única malha instanciada (leve para a placa de vídeo)
-      const mats = [], o = new T.Object3D();
-      [90, 210, 330].forEach((deg) => {
-        const a = deg * Math.PI / 180, end = new T.Vector3(Math.cos(a) * PAN_R * .96, -CHAIN, Math.sin(a) * PAN_R * .96), start = new T.Vector3(0, -.07, 0);
-        const dir = end.clone().sub(start), len = dir.length(), n = Math.round(len / .074);
-        const q = new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), dir.clone().normalize());
-        for (let i = 0; i < n; i++) {
-          o.position.copy(start).addScaledVector(dir, (i + .5) / n);
-          o.quaternion.copy(q); o.rotateX(Math.PI / 2); if (i % 2) o.rotateZ(Math.PI / 2); o.scale.set(1, 1.35, 1);
-          o.updateMatrix(); mats.push(o.matrix.clone());
-        }
-      });
-      const links = new T.InstancedMesh(linkGeo, brassOld, mats.length);
-      mats.forEach((m, i) => links.setMatrixAt(i, m)); links.castShadow = true; g.add(links);
-      const pan = lathe([[0, -.13], [.22, -.12], [.38, -.085], [.47, -.04], [.51, 0], [.52, .012], [.505, .016], [.46, -.03], [.37, -.075], [.22, -.105], [0, -.115]], brass, 96);
-      pan.material = brass; pan.position.y = -CHAIN; pan.children.forEach(() => {}); g.add(pan);
-      const lip = new T.Mesh(new T.TorusGeometry(.515, .012, 10, 96), brass); lip.rotation.x = Math.PI / 2; lip.position.y = -CHAIN + .012; g.add(lip);
-      return g;
-    }
-    const panL = makePan(-1), panR = makePan(1);
-
-    // sombra de contato suave sob o pedestal
-    const aoTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d"); const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, "rgba(0,0,0,.75)"); gr.addColorStop(.6, "rgba(0,0,0,.35)"); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); return new T.CanvasTexture(c); })();
-    const ao = new T.Mesh(new T.PlaneGeometry(3.4, 3.4), new T.MeshBasicMaterial({ map: aoTex, transparent: true, depthWrite: false })); ao.rotation.x = -Math.PI / 2; ao.position.y = .002; scene.add(ao);
-
-    let W = 0, H = 0, mobile = false;
-    function resize() {
-      const r = hero.getBoundingClientRect(); W = r.width; H = r.height; mobile = W < 980;
-      renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix();
-    }
-    resize();
-
-    // física simples: travessão como mola amortecida; pratos como pêndulos
-    let th = .42, thV = 0, phL = 0, phLV = 0, phR = 0, phRV = 0, yaw = 0, last = performance.now();
-    let target = 0;
-    function frame(now, p) {
-      const dt = Math.min(.033, (now - last) / 1000); last = now;
-      const mx = (mouse.x / innerWidth - .5) * 2;
-      target = reduz ? 0 : clamp(mx, -1, 1) * .16;
-      const acc = -26 * (th - target) - 2.4 * thV;
-      thV += acc * dt; th += thV * dt;
-      // pratos ficam na vertical (compensam o travessão) e balançam pela inércia
-      const pend = (ph, v) => { const a = -9.8 / CHAIN * Math.sin(ph) - 1.6 * v - acc * .45; return a; };
-      phLV += pend(phL, phLV) * dt; phL += phLV * dt;
-      phRV += pend(phR, phRV) * dt; phR += phRV * dt;
-      beam.rotation.z = th;
-      panL.rotation.z = -th + phL; panR.rotation.z = -th + phR;
-      yaw = lerp(yaw, (reduz ? 0 : mx * .22) + Math.sin(now / 4200) * .12, .03);
-      all.rotation.y = -.35 + yaw + p * .5;
-
-      // câmera: aproxima e sobe um pouco conforme a página rola
-      // a balança inteira (≈4,4 de largura) sempre cabe na tela, inclusive em telas estreitas
-      const aspect = W / H, tablet = mobile && aspect > .6;
-      const dist = Math.max(10.4, 4.6 / (2 * Math.tan(15 * Math.PI / 180) * aspect)) * (tablet ? 1.3 : 1);
-      camera.position.set(Math.sin(p * .5) * 1.2, 2.05 + p * 1.1, dist - p * 1.6);
-      camera.lookAt(0, mobile ? 1.5 : 1.6, 0);
-      if (mobile) camera.setViewOffset(W, H, 0, -H * (tablet ? .3 : .25), W, H);
-      else camera.setViewOffset(W, H, -W * .25, 0, W, H);
-      renderer.render(scene, camera);
-    }
-    return { frame, resize };
-  })();
-  if (!scale3d) hero.classList.add("no-gl"); else requestAnimationFrame(() => canvas.classList.add("on"));
 
   /* ---------- áreas de atuação ---------- */
   const AREAS = [
@@ -888,14 +733,6 @@
   };
   render();
 
-  /* ---------- formulário ---------- */
-  $("#cform").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const msg = `Olá! Meu nome é ${$("#cn").value}.\nAssunto: ${$("#ca").value}\nTelefone: ${$("#ct").value}\nE-mail: ${$("#ce").value}\n${$("#cm").value}`;
-    $("#ok").classList.add("on");
-    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
-  });
-
   /* ---------- rolagem suave ---------- */
   let lenis = null;
   if (window.Lenis && fino && !reduz) {
@@ -915,8 +752,6 @@
     ring.x = lerp(ring.x, mouse.x, .2); ring.y = lerp(ring.y, mouse.y, .2);
     cur.style.transform = `translate3d(${ring.x}px, ${ring.y}px, 0)`;
     const y = scrollY, vh = innerHeight;
-    const hr = hero.getBoundingClientRect();
-    if (scale3d && hr.bottom > 0) scale3d.frame(now, clamp(-hr.top / hr.height));
     if (y !== lastY) {
       nav.classList.toggle("solid", y > 40);
       nav.classList.toggle("hide", y > lastScrollY && y > vh * 1.2 && !nav.classList.contains("open"));
@@ -925,7 +760,7 @@
     }
     requestAnimationFrame(loop);
   }
-  addEventListener("resize", () => { if (scale3d) scale3d.resize(); lastY = -1; });
+  addEventListener("resize", () => { lastY = -1; });
   requestAnimationFrame(loop);
 })();
 </script>

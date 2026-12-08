@@ -12,7 +12,8 @@ Site estático: basta abrir `index.html` ou publicar com o GitHub Pages (branch 
 - `img/logo-original.jpg`: logo original (imagem de compartilhamento)
 - `img/favicon.png`, `img/icone-180.png`: ícones da aba e do celular
 - `img/fabiana-emerich.jpg`: foto da advogada
-- `js/`: three.js (balança 3D) e Lenis (rolagem suave)
+- `js/lenis.min.js`: rolagem suave
+- `js/balanca3d.js` + `js/three.min.js`: balança 3D guardada (não aparece na página; instruções no topo do arquivo)
 
 ## Dados a preencher (procure no `index.html`)
 
